@@ -1,0 +1,96 @@
+{
+  "source": "football-data.co.uk E0.csv per season",
+  "seasons_downloaded": {
+    "2020/21": 380,
+    "2021/22": 380,
+    "2022/23": 380,
+    "2023/24": 380,
+    "2024/25": 380,
+    "2025/26": 380,
+    "2026/27": 170
+  },
+  "total_matches": 2450,
+  "matches_after_history_filter": 2389,
+  "train_seasons": [
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25"
+  ],
+  "train_n": 1847,
+  "test_season": "2025/26",
+  "test_n": 377,
+  "current_partial_season_n": 165,
+  "test_outcome_rates": {
+    "H": 0.4218,
+    "D": 0.2759,
+    "A": 0.3024
+  },
+  "results": [
+    {
+      "model": "Always home",
+      "accuracy": 0.4218,
+      "log_loss": 2.6715,
+      "brier": 1.1224
+    },
+    {
+      "model": "Bookmaker odds (implied)",
+      "accuracy": 0.496,
+      "log_loss": 1.0149,
+      "brier": 0.6097,
+      "n": 377
+    },
+    {
+      "model": "Logistic regression",
+      "accuracy": 0.4801,
+      "log_loss": 1.0255,
+      "brier": 0.617
+    },
+    {
+      "model": "Random forest",
+      "accuracy": 0.496,
+      "log_loss": 1.0518,
+      "brier": 0.6282
+    },
+    {
+      "model": "Elo only (logistic)",
+      "accuracy": 0.4854,
+      "log_loss": 1.0284,
+      "brier": 0.6197
+    }
+  ],
+  "logistic_recall_by_class": {
+    "H": 0.7233,
+    "D": 0.0,
+    "A": 0.5789
+  },
+  "logistic_confusion_matrix": [
+    [
+      115,
+      0,
+      44
+    ],
+    [
+      60,
+      0,
+      44
+    ],
+    [
+      48,
+      0,
+      66
+    ]
+  ],
+  "features": [
+    "elo_diff",
+    "form_pts_diff",
+    "gf_diff",
+    "ga_diff",
+    "attack_vs_defence",
+    "rest_diff",
+    "home_form_pts",
+    "away_form_pts"
+  ],
+  "leakage_rule": "features computed from prior matches only; state updated after each match"
+}
