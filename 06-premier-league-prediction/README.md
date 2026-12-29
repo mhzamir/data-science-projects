@@ -1,55 +1,46 @@
 # Premier League Prediction (Home / Draw / Away)
 
-Can a simple model, using only information available **before kickoff**,
-predict Premier League results — and how close does it get to the
-bookmakers?
+A simple model can get close to the bookmakers. It cannot beat them. And it never picks a draw as the most likely result.
 
-Inspired by Mariana Antaya's Premier League prediction project
-([mar-antaya/2025_pl_predictions](https://github.com/mar-antaya/2025_pl_predictions))
-and the AI Product House course's emphasis on prediction time and
-leakage. This is an original implementation; no code was copied.
+This project was inspired by Mariana Antaya's Premier League prediction project ([mar-antaya/2025_pl_predictions](https://github.com/mar-antaya/2025_pl_predictions)). It was also inspired by the AI Product House course. That course stresses prediction time and leakage. Leakage means cheating by using facts you could not know yet. This is our own work. No code was copied.
 
-## Question
-Predict each match as Home win / Draw / Away win, with calibrated
-probabilities, evaluated honestly on a season the model never trained on.
+## The question
 
-## Data
-- Source: [football-data.co.uk](https://football-data.co.uk/englandm.php)
-  Premier League CSVs (`E0.csv` per season), downloaded live by
-  `analysis.py`. Free public data; cite football-data.co.uk when reusing.
-- Downloaded in the run behind these numbers: **2,450 matches** —
-  2020/21 through 2025/26 complete (380 each) plus 170 matches of the
-  current 2026/27 season.
-- After requiring at least 3 prior matches per team (so rolling features
-  are meaningful): 2,389 matches.
+Can a simple model predict Premier League results? It may only use facts you can know **before kickoff**. And how close does it get to the bookmakers?
 
-## Leakage rule (the important part)
-Prediction time is before kickoff. Features are computed in one
-sequential pass over matches in date order: each match's features come
-only from matches already played, and team state (Elo, form, rest) is
-updated **after** the features are recorded. The current match's score,
-shots, cards, etc. are never features. Bookmaker odds are pre-match, so
-they are used only as a benchmark — never as a model feature.
+We predict each match as a home win, a draw, or an away win. We also give honest chances for each result. We test the model on a season it never trained on.
 
-Features: Elo difference (sequential Elo, K=20, +60 home edge),
-last-5 form points difference, rolling goals for/against differences,
-attack-vs-defence matchup, rest-days difference, home/away form.
+## The data
 
-## Methods
-- **Time-based split:** train on 2020/21–2024/25 (1,847 matches),
-  test on the latest complete season, 2025/26 (377 matches).
-  The partial 2026/27 season is not trained on or tested on here.
-- **Baselines:** always-home; bookmaker implied probabilities
-  (market-average odds, overround removed).
-- **Models:** logistic regression, random forest (500 trees),
-  and an Elo-only logistic regression (how far does one number get you?).
-- **Metrics:** accuracy, log loss and Brier score (probability quality,
-  lower is better). Log loss is computed manually — scikit-learn's
-  `log_loss` assumes lexicographic label order, which silently
-  mismatches H/D/A probability columns.
+- Source: [football-data.co.uk](https://football-data.co.uk/englandm.php) Premier League CSV files. There is one `E0.csv` file per season. The `analysis.py` file downloads them live. This is free public data. If you reuse it, please credit football-data.co.uk.
+- The run behind these numbers downloaded **2,450 matches**. That is 2020/21 through 2025/26 in full, with 380 matches each. It also has 170 matches from the current 2026/27 season.
+- We then asked for at least 3 past matches per team. That way, recent form means something. That left 2,389 matches.
 
-## Results (2025/26 test season)
-Test outcomes: 42.2% home, 27.6% draw, 30.4% away.
+## The no cheating rule
+
+This is the important part.
+
+Prediction time is before kickoff. We go through matches in date order, one pass only. Each match's facts come only from matches already played. We update team state, like Elo, form, and rest, **after** we record the facts. The current match's score, shots, and cards are never used as facts.
+
+Bookmaker odds are set before the match. So we use them only as a mark to beat. We never use them as a model fact.
+
+Here are the facts we used. Elo difference, from a step by step Elo score with K=20 and a +60 home edge. Last 5 form points difference. Rolling goals scored and let in, as differences. Attack against defence match-up. Rest days difference. And home and away form.
+
+Elo is a team strength score. Beat a strong team and your score goes up a lot. Lose to a weak team and it goes down a lot.
+
+## What we did
+
+We split by time. We trained on 2020/21 to 2024/25. That was 1,847 matches. We tested on the latest full season, 2025/26. That was 377 matches. We did not train or test on the part season, 2026/27.
+
+We used two simple marks to beat. The first was always pick the home team. The second was the bookmaker chances. We took the market average odds and removed the bookmaker margin.
+
+We tried three models. Logistic regression. Random forest with 500 trees. And a logistic model that uses Elo only. That last one asks a simple question. How far does one number get you?
+
+We scored them with accuracy, log loss, and Brier score. Log loss and Brier score judge the quality of the chances. Lower is better for both. We worked out log loss by hand. That is because scikit-learn's `log_loss` assumes labels in letter order. That quietly mixes up the home, draw, and away chance columns.
+
+## What we found
+
+In the 2025/26 test season, results were 42.2% home, 27.6% draw, and 30.4% away.
 
 | Model | Accuracy | Log loss | Brier |
 |---|---|---|---|
@@ -63,63 +54,48 @@ Test outcomes: 42.2% home, 27.6% draw, 30.4% away.
 ![Confusion matrix](outputs/confusion_matrix.png)
 ![Outcome rates by season](outputs/outcome_rates_by_season.png)
 
-Logistic regression recall by class: home 0.72, **draw 0.00**, away 0.58.
-It never predicts a draw as the most likely outcome — draws are common
-(27.6%) but rarely the single most probable result, so argmax accuracy
-hides them. The probabilities still carry draw information, which is
-why log loss/Brier are the honest metrics here.
+Here is how often logistic regression caught each result. Home was 0.72. **Draw was 0.00.** Away was 0.58.
 
-Current Elo after the latest downloaded match (`outputs/current_elo.csv`):
-Arsenal 1761.5, Man City 1723.7, Liverpool 1647.1, Aston Villa 1631.7,
-Brighton 1614.9.
+It never picks a draw as the most likely result. Draws are common, at 27.6%. But a draw is rarely the single most likely result. So plain accuracy hides them. The chances still carry some draw information. That is why log loss and Brier score are the honest scores here.
 
-## Discussion
-- The bookmakers win, but not by much: logistic regression's log loss
-  (1.026) is within ~1% of the odds benchmark (1.015) using only form
-  and Elo. The market's edge is real but small — it prices in team news,
-  injuries and lineups this model never sees.
-- Random forest matches the bookmakers on accuracy (0.496) but its
-  probabilities are worse (log loss 1.052): being right slightly more
-  often is not the same as knowing how sure you are.
-- Elo alone (1.028) nearly matches the full logistic model (1.026).
-  Most of the signal is "how good are these teams, adjusted for home
-  advantage"; rolling form adds little on top.
-- Accuracy near 50% is not failure — it is close to the practical
-  ceiling for 1X2 football prediction, where even the market is right
-  only about half the time.
+Here is the current Elo after the latest downloaded match. You can see it in `outputs/current_elo.csv`. Arsenal had 1761.5. Man City had 1723.7. Liverpool had 1647.1. Aston Villa had 1631.7. Brighton had 1614.9.
 
-## Limitations
-- No lineups, injuries, suspensions, xG, or manager changes.
-- Elo/form carry across seasons with no squad-turnover adjustment;
-  promoted teams start from neutral priors.
-- One test season (377 matches) — differences of ~0.01 log loss are
-  within noise; walk-forward evaluation over several seasons would
-  tighten the comparison.
-- Odds benchmark uses market-average closing-style odds from the CSV;
-  beating it in log loss would still not imply a profitable betting
-  strategy after margins and limits. This project is not betting advice.
-- No upcoming-fixtures feed in this dataset, so there is no
-  next-match prediction output; `outputs/current_elo.csv` plus the
-  trained approach are the starting point for adding one.
+## What this means
 
-## Takeaways
-1. Define prediction time first; leakage is the easiest way to fake a
-   great football model.
-2. Always benchmark against the market — it is the strongest honest
-   baseline in sports prediction.
-3. Judge probabilities with log loss/Brier, not accuracy alone,
-   especially when one class (draws) is never the argmax.
-4. Simple, well-calibrated models (logistic on Elo + form) beat
-   flexible ones (random forest) on probability quality here.
+The bookmakers win, but not by much. Logistic regression scored log loss 1.026. The odds mark was 1.015. So we are within about 1% of the bookmakers. And we used only form and Elo. The market edge is real, but small. The market prices in team news, injuries, and line-ups. This model never sees those.
 
-## How to run
+Random forest matched the bookmakers on accuracy, at 0.496. But its chances were worse. Its log loss was 1.052. Being right a bit more often is not the same as knowing how sure you are.
+
+Elo alone scored 1.028. That nearly matched the full logistic model at 1.026. So most of the signal is simple. How good are these teams, once you allow for home advantage? Recent form adds little on top.
+
+Accuracy near 50% is not failure. It is close to the practical ceiling for home, draw, away prediction. Even the market is right only about half the time.
+
+## What this project cannot prove
+
+We have no line-ups, injuries, suspensions, xG, or manager changes.
+
+Elo and form carry across seasons. We do not adjust for squad changes. Promoted teams start from a neutral score.
+
+We tested on one season only, with 377 matches. Gaps of about 0.01 in log loss are within noise. Testing season by season, over several seasons, would tighten the comparison. We want to say that plainly. Small gaps here may not be real.
+
+The odds mark uses market average closing style odds from the CSV. Even beating it on log loss would not mean a betting plan makes money. Margins and limits would still apply. This project is not betting advice.
+
+This data has no list of upcoming fixtures. So there is no next match prediction. The file `outputs/current_elo.csv` and this method are the starting point if you want to add one.
+
+## Main lessons
+
+1. Set the prediction time first. Leakage is the easiest way to fake a great football model.
+2. Always compare with the market. It is the strongest honest mark to beat in sports prediction.
+3. Judge chances with log loss and Brier score, not accuracy alone. That matters most when one result, like a draw, is never the top pick.
+4. Simple, well set models beat flexible ones on chance quality here. Logistic regression on Elo and form beat the random forest.
+
+## How to run it
+
 ```bash
 pip install -r ../requirements.txt
 python analysis.py
 ```
-Downloads the season CSVs live, rebuilds features, retrains, and writes
-`outputs/metrics.json`, `model_comparison.csv`, `test_predictions.csv`
-(match-by-match probabilities), `current_elo.csv`, and PNG charts.
-Numbers above come from that run's `outputs/metrics.json`; as the
-2026/27 season progresses the downloaded data — and eventually the
-test season — will move forward.
+
+This downloads the season CSV files live. It rebuilds the facts. It retrains the models. Then it writes `outputs/metrics.json`, `model_comparison.csv`, `test_predictions.csv` with match by match chances, `current_elo.csv`, and PNG charts.
+
+The numbers above come from that run's `outputs/metrics.json`. As the 2026/27 season goes on, the downloaded data will move forward. In time, the test season will move forward too.

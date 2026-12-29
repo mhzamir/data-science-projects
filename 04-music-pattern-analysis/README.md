@@ -1,84 +1,79 @@
-# 4. Music Pattern Analysis — Spotify Tracks
+# 4. Music Pattern Analysis: Spotify Tracks
 
-## Question
-What do 114,000 Spotify tracks say about genre, sound, and popularity?
-Can audio features alone predict how popular a track is — and what natural
-"sound clusters" exist in the catalogue?
+The sound of a song explains only about a quarter of how popular it gets. The rest is fame, marketing, playlists, and timing.
 
-## Dataset (real, no login)
-**Spotify Tracks Dataset** (Maharshi Pandya, Kaggle): 114,000 tracks across
-~125 genre labels with Spotify Web API audio features (danceability, energy,
-valence, acousticness, tempo, loudness, etc.) and a 0–100 popularity score.
-Kaggle requires a login, so `analysis.py` downloads the identical
-`dataset.csv` from its public Hugging Face mirror:
-https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset
-Original: https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset
-Audio features are Spotify's; reuse under the dataset's terms.
+## The question
 
-After de-duplicating by `track_id` (the same track appears under multiple
-genre labels): **89,741 unique tracks, 113 genres** analysed. Mean
-popularity 33.2; 8.6% of tracks are explicit.
+What do 114,000 Spotify tracks say about genre, sound, and popularity? Can the sound alone predict how popular a track is? And what natural groups of songs sound alike, across genre labels?
 
-## Methods
-1. Genre profiles: mean popularity and mean audio features per genre.
-2. Popularity prediction: random forest regressor on 10 audio features,
-   80/20 split — how much of popularity is "in the sound"?
-3. K-Means clustering (k = 5) on standardised audio features to find
-   sound families that cut across genre labels.
+## The data
 
-## Results
-- **Most popular genres (mean popularity):** k-pop **59.4**, pop-film 59.1,
-  metal 56.4, chill 53.7, latino 51.8.
-  **Least:** iranian 2.2, romance 3.5, jazz 9.8, latin 9.9,
-  detroit-techno 11.1. (Genre labels overlap and catalogue sampling is
-  uneven — read these as catalogue composition, not world taste.)
-- **Audio features barely correlate with popularity** one-by-one:
-  loudness +0.07, danceability +0.06, instrumentalness −0.13 (the
-  strongest signal: vocals help), everything else near zero.
-- **Random forest popularity model: R² = 0.246, MAE 13.7 points.**
-  Sound explains about a quarter of popularity variance; the rest is
-  artist fame, marketing, playlists, and timing — none of which are in
-  the audio. Top features: acousticness, duration, danceability, valence,
-  speechiness.
-- **Five sound clusters** (see `outputs/cluster_profiles.csv`):
-  - *Upbeat dance-pop* — 34,237 tracks, danceability 0.69, valence 0.69,
-    highest mean popularity (34.2).
-  - *High-energy dark* — 26,496 tracks, energy 0.81, valence 0.31,
-    tempo 135 BPM (metal/EDM-like).
-  - *Mellow acoustic* — 20,701 tracks, acousticness 0.67, energy 0.39.
-  - *Quiet/sad acoustic* — 7,203 tracks, energy 0.20, valence 0.18.
-  - *Small oddball cluster* — 1,104 tracks, acoustic yet energetic,
-    lowest popularity (25.0).
+We used the **Spotify Tracks Dataset** by Maharshi Pandya, from Kaggle. It has 114,000 tracks across about 125 genre labels. Each track has Spotify audio features. Those include danceability, energy, valence, acousticness, tempo, and loudness. Each track also has a popularity score from 0 to 100.
+
+Kaggle needs a login. So `analysis.py` downloads the same `dataset.csv` file from a public Hugging Face copy: https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset. The original is here: https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset. The audio features are Spotify's. Reuse them under the data set's terms.
+
+The same track can appear under more than one genre label. So we removed duplicates by `track_id`. That left **89,741 unique tracks** and **113 genres** to study. Mean popularity was 33.2. And 8.6% of tracks were explicit.
+
+## What we did
+
+First, we made a profile for each genre. We found mean popularity and mean audio features for each one.
+
+Then we tried to predict popularity. We used a random forest with 10 audio features. We split the data 80/20. The question was simple. How much of popularity is in the sound?
+
+Then we grouped songs by sound. We used K-Means clustering with k = 5. We scaled the audio features first. The goal was to find sound families that cut across genre labels.
+
+## What we found
+
+Here are the most popular genres by mean popularity. K-pop scored **59.4**. Pop-film scored 59.1. Metal scored 56.4. Chill scored 53.7. Latino scored 51.8.
+
+Here are the least popular. Iranian scored 2.2. Romance scored 3.5. Jazz scored 9.8. Latin scored 9.9. Detroit-techno scored 11.1.
+
+Read those with care. Genre labels overlap. And the catalogue was not sampled evenly. So these numbers say more about what is in the catalogue than about world taste.
+
+On their own, audio features barely move with popularity. Loudness was +0.07. Danceability was +0.06. Instrumentalness was -0.13. That last one is the strongest signal. It means vocals help. Everything else was near zero.
+
+The random forest popularity model scored **R² = 0.246**. Its average error was **MAE 13.7 points**. So sound explains about a quarter of the differences in popularity. The rest is artist fame, marketing, playlists, and timing. None of that is in the audio. The top features were acousticness, duration, danceability, valence, and speechiness.
+
+We found **five sound groups**. You can see them in `outputs/cluster_profiles.csv`.
+
+- *Upbeat dance-pop.* 34,237 tracks. Danceability 0.69. Valence 0.69. It had the highest mean popularity, at 34.2.
+- *High-energy dark.* 26,496 tracks. Energy 0.81. Valence 0.31. Tempo 135 BPM. Think metal and EDM.
+- *Mellow acoustic.* 20,701 tracks. Acousticness 0.67. Energy 0.39.
+- *Quiet/sad acoustic.* 7,203 tracks. Energy 0.20. Valence 0.18.
+- *Small oddball group.* 1,104 tracks. Acoustic, yet full of energy. It had the lowest popularity, at 25.0.
 
 ![Genre popularity](outputs/genre_popularity.png)
 ![Valence vs energy](outputs/valence_energy.png)
 ![Popularity correlations](outputs/popularity_correlations.png)
 
-## Discussion
-The honest headline is a limit: you cannot hear a hit reliably from audio
-features. R² ≈ 0.25 is useful for recommendation-style ranking (similar
-sound, similar audience) but useless as an A&R crystal ball. The genre
-popularity ranking also says more about how the dataset was sampled
-(1,000 tracks per genre label, duplicates across labels) and Spotify's
-popularity algorithm (recent streams weighted) than about musical quality —
-jazz at 9.8 does not mean nobody listens to jazz. The clusters are the
-most reusable output: five interpretable sound families that a playlist
-or recommendation feature could use directly.
+## What this means
 
-## Limitations
-- Popularity is a snapshot score from collection time; it moves.
-- Genre labels are noisy and overlapping; de-duplication keeps one label.
-- No artist, release-date, playlist, or marketing variables — the very
-  things that likely drive the other ~75% of popularity.
-- Audio features are Spotify's proprietary estimates, not ground truth.
+The honest headline is a limit. You cannot hear a hit reliably from audio features.
 
-## Takeaways
-1. Vocals, loudness, and danceability tilt popular; instrumental tracks
-   face a headwind (−0.13 correlation).
-2. Sound predicts ~25% of popularity — model the business, not just the audio.
-3. Five sound clusters summarise 89,741 tracks better than 113 genre labels.
+An R² of about 0.25 is still useful for some jobs. It can help rank songs that sound alike for a similar audience. But it is useless as a crystal ball for signing artists.
 
-## Run
+The genre ranking also needs care. It says more about how the data was sampled than about music quality. The sample took 1,000 tracks per genre label. Tracks also repeat across labels. And Spotify's popularity score gives more weight to recent streams. So jazz at 9.8 does not mean nobody listens to jazz.
+
+The groups are the most reusable part. Five clear sound families sum up the catalogue well. A playlist tool or a recommendation tool could use them right away.
+
+## What this project cannot prove
+
+Popularity is a snapshot score from when the data was collected. It moves over time.
+
+Genre labels are messy and overlap. When we removed duplicates, we kept one label per track.
+
+We have no artist data. We have no release date, playlist, or marketing data. Those are likely the things that drive the other 75% or so of popularity.
+
+The audio features are Spotify's own estimates. They are not ground truth.
+
+## Main lessons
+
+1. Vocals, loudness, and danceability tilt toward popular. Instrumental tracks face a headwind. That link was -0.13.
+2. Sound predicts about 25% of popularity. So model the business, not just the audio.
+3. Five sound groups sum up 89,741 tracks better than 113 genre labels do.
+
+## How to run it
+
 ```bash
 pip install -r ../requirements.txt
 python analysis.py   # downloads data, writes outputs/metrics.json + charts

@@ -1,85 +1,76 @@
-# 1. Transit Delay Prediction — NYC Subway Delays & Weather
+# 1. Transit Delay Prediction: New York Subway Delays and Weather
 
-## Question
-What actually delays New York City subway trains — weather, infrastructure,
-crews, or something else — and can monthly delayed-train counts be predicted
-from calendar, line, cause category, and weather?
+Broken equipment and track problems cause most subway delays in New York. Weather matters much less than people think.
 
-## Dataset (real, no login)
-The reel that inspired this project pointed to a Kaggle dataset
-("Public Transport Delays with Weather & Events") that is simulated and
-requires a Kaggle login. Instead, this project uses **real operational data**:
+## The question
 
-- **MTA Subway Trains Delayed: Beginning 2020** — New York State open data
-  (data.ny.gov, Socrata dataset `9zbp-wz3y`):
-  https://data.ny.gov/Transportation/MTA-Subway-Trains-Delayed-Beginning-2020/9zbp-wz3y
-  Monthly counts of delayed trains by division, line, day type
-  (1 = weekday, 2 = weekend), and reporting (cause) category.
-  Public open data; cite MTA / data.ny.gov when reusing.
-- **NYC daily weather** — Open-Meteo Archive API (free, no key),
-  https://open-meteo.com — temperature, precipitation, snowfall, wind,
-  aggregated to monthly and joined on month.
+What really delays New York City subway trains? Is it weather? Is it broken equipment? Is it crews? Or is it something else?
 
-Downloaded live by `analysis.py`: **19,794 rows, 83 months
-(Jan 2020 – Nov 2026), 2,965,441 delayed trains** in total.
+We also asked a second question. Can we predict how many trains will be delayed each month? To do that, we used the calendar, the line, the cause, and the weather.
 
-## Methods
-1. Exploratory analysis: monthly totals, delays by cause category and line,
-   correlation between monthly weather and monthly total delays.
-2. Prediction: random forest regressor on calendar features (time index,
-   month), weather features, and one-hot division/line/day-type/category.
-   **Time-based split** — train on 2020–2024, test on Jan 2025 onward
-   (5,482 rows) — so the model is judged on the future, not shuffled past.
-   Compared against a mean baseline.
+## The data
 
-## Results
-- **Infrastructure & Equipment is the dominant cause: 866,052 delays,
-  29.2% of all delayed trains** — ahead of every other category
-  (see `outputs/delays_by_category.csv`).
-- The **N line** accumulated the most delays of any line (244,965).
-- Weather is a weak explanation at monthly scale: correlations with monthly
-  total delays were precipitation **+0.13**, temperature **+0.05**,
-  snowfall **−0.04**, mean daily max wind **−0.28**. Rainy months delay
-  slightly more trains; snow, surprisingly, does not show up in monthly
-  totals (snow days are few, and service cuts may reduce exposure).
-- Prediction on 2025+ test data: **random forest MAE 63.7 delays/row,
-  RMSE 101.2, R² = 0.748**, vs mean-baseline MAE 138.4 — the model more
-  than halves the naive error. Most important features: time trend,
-  cause category (External Factors, Infrastructure & Equipment), and
-  day type. Weather features contributed little.
+The reel that gave us this idea pointed to a Kaggle data set. It was called "Public Transport Delays with Weather & Events". But that data was fake. It also needed a Kaggle login.
+
+So we used real data instead. You do not need a login for it.
+
+- **MTA Subway Trains Delayed: Beginning 2020.** This is New York State open data. It is on data.ny.gov, Socrata dataset `9zbp-wz3y`: https://data.ny.gov/Transportation/MTA-Subway-Trains-Delayed-Beginning-2020/9zbp-wz3y. It gives monthly counts of delayed trains. The counts are split by division, line, day type, and cause. Day type 1 means weekday. Day type 2 means weekend. This is public open data. If you reuse it, please credit MTA and data.ny.gov.
+- **New York City daily weather.** This comes from the Open-Meteo Archive API. It is free, and you do not need a key: https://open-meteo.com. It has temperature, rain, snow, and wind. We added the daily weather up into monthly numbers. Then we joined it to the delay data by month.
+
+The `analysis.py` file downloads the data live. It got **19,794 rows**. That covers **83 months, from Jan 2020 to Nov 2026**. In total, there were **2,965,441 delayed trains**.
+
+## What we did
+
+First, we looked around the data. We checked monthly totals. We checked delays by cause and by line. We also checked if bad weather months had more delays.
+
+Then we built a model to predict delays. We used a random forest. That is a model that learns from many simple decision trees. We gave it the calendar, the weather, the division, the line, the day type, and the cause.
+
+We tested the model in a fair way. We trained it on 2020 to 2024. Then we tested it on Jan 2025 and later. That test set had 5,482 rows. So the model was judged on the future. It was not judged on a shuffled mix of the past. We also compared it with a simple guess. That guess was just the average.
+
+## What we found
+
+**Broken equipment and track problems are the biggest cause.** They caused **866,052 delays**. That is **29.2% of all delayed trains**. No other cause comes close. You can see this in `outputs/delays_by_category.csv`.
+
+The **N line** had the most delays of any line. It had 244,965 delays.
+
+Weather is a weak reason at the monthly level. We measured how weather and total monthly delays move together. Rain was **+0.13**. Temperature was **+0.05**. Snow was **-0.04**. Mean daily max wind was **-0.28**. Rainy months do delay a few more trains. Snow does not show up in the monthly totals. That is a surprise. But snow days are few. And service cuts on snow days may mean fewer trains can be delayed.
+
+The model did well on the 2025 and later test data. Its average error was **MAE 63.7 delays per row**. Its RMSE was 101.2. Its R² was **0.748**. The simple average guess had an MAE of 138.4. So the model cut the error by more than half.
+
+The most useful facts for the model were the time trend, the cause, and the day type. The top causes were External Factors and Infrastructure & Equipment. Weather facts helped very little.
 
 ![Monthly delays](outputs/monthly_delays.png)
 ![Delays by category](outputs/delays_by_category.png)
 ![Predicted vs actual](outputs/predicted_vs_actual.png)
 
-## Discussion
-The story is operational, not meteorological. Nearly a third of delays are
-infrastructure and equipment — signals, track, trains — which is a capital
-investment and maintenance problem, not a forecasting problem. Weather
-matters on individual storm days, but monthly aggregation washes that out;
-a per-trip or per-day dataset would be needed to price weather risk properly.
-The model's R² of 0.75 mostly reflects stable structure (which lines and
-categories are chronically delay-prone, weekday vs weekend, and trend),
-which is exactly what a planner needs for staffing and maintenance windows,
-but it will not warn you about tomorrow's signal failure.
+## What this means
 
-## Limitations
-- Monthly aggregation: no per-trip, per-station, or time-of-day detail;
-  delay *duration* and passenger impact are not in this dataset.
-- Weather is one NYC point location, monthly-averaged.
-- Cause categories are as reported by MTA; classification practice may
-  change over time.
-- No events data (the original Kaggle idea included city events); major
-  events are absorbed into categories such as Police & Medical / External.
+This is mostly a story about running a subway. It is not mostly a story about weather.
 
-## Takeaways
-1. Fix infrastructure first: it is 29% of the problem and the most
-   predictable part.
-2. Don't blame the weather at monthly scale — the data doesn't support it.
-3. A simple random forest on public open data already forecasts monthly
-   delay volume well enough for planning (MAE ~64 per line/category cell).
+Nearly a third of delays come from equipment and track problems. That means signals, tracks, and trains. Fixing that takes money and steady repair work. Better forecasts will not fix it.
 
-## Run
+Weather does matter on single storm days. But monthly totals hide that. To price weather risk well, we would need data for each trip or each day.
+
+The model scored R² of 0.75. That mostly comes from steady patterns. Some lines and causes are late again and again. Weekdays and weekends are different. There is also a trend over time. That is just what a planner needs. It helps with staffing and repair windows. But it will not warn you about tomorrow's signal failure.
+
+## What this project cannot prove
+
+The data is monthly. It has no detail for each trip, each station, or each time of day. It also does not say how long each delay lasted. And it does not say how many riders were hurt by it.
+
+The weather comes from one place in New York City. We also averaged it by month.
+
+The causes are the ones MTA reported. How MTA sorts causes may change over time.
+
+We have no data on city events. The first Kaggle idea had events. Here, big events are probably hidden inside causes like Police & Medical and External.
+
+## Main lessons
+
+1. Fix the equipment and tracks first. That is 29% of the problem. It is also the easiest part to predict.
+2. Do not blame the weather at the monthly level. The data does not support that.
+3. A simple model on public open data can already predict monthly delay counts well enough for planning. Its average error was about 64 delays for each line and cause group.
+
+## How to run it
+
 ```bash
 pip install -r ../requirements.txt
 python analysis.py   # downloads data, writes outputs/metrics.json + charts
