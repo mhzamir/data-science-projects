@@ -1,0 +1,96 @@
+{
+  "raw_rows": 114000,
+  "unique_tracks_analysed": 89741,
+  "genres": 113,
+  "mean_popularity": 33.2,
+  "most_popular_genres_mean": {
+    "k-pop": 59.4,
+    "pop-film": 59.1,
+    "metal": 56.4,
+    "chill": 53.7,
+    "latino": 51.8
+  },
+  "least_popular_genres_mean": {
+    "detroit-techno": 11.1,
+    "latin": 9.9,
+    "jazz": 9.8,
+    "romance": 3.5,
+    "iranian": 2.2
+  },
+  "popularity_correlations": {
+    "instrumentalness": -0.127,
+    "speechiness": -0.047,
+    "acousticness": -0.039,
+    "duration_ms": -0.023,
+    "liveness": -0.014,
+    "valence": -0.012,
+    "tempo": 0.007,
+    "energy": 0.014,
+    "danceability": 0.064,
+    "loudness": 0.072
+  },
+  "popularity_model_random_forest": {
+    "r2": 0.246,
+    "mae_popularity_points": 13.71,
+    "top_features": {
+      "acousticness": 0.12,
+      "duration_ms": 0.112,
+      "danceability": 0.106,
+      "valence": 0.101,
+      "speechiness": 0.1
+    }
+  },
+  "kmeans_clusters": [
+    {
+      "cluster": 0,
+      "tracks": 34237,
+      "popularity": 34.213,
+      "danceability": 0.687,
+      "energy": 0.734,
+      "acousticness": 0.205,
+      "valence": 0.691,
+      "tempo": 121.407
+    },
+    {
+      "cluster": 1,
+      "tracks": 7203,
+      "popularity": 28.606,
+      "danceability": 0.35,
+      "energy": 0.195,
+      "acousticness": 0.826,
+      "valence": 0.178,
+      "tempo": 102.905
+    },
+    {
+      "cluster": 2,
+      "tracks": 20701,
+      "popularity": 33.691,
+      "danceability": 0.537,
+      "energy": 0.39,
+      "acousticness": 0.671,
+      "valence": 0.406,
+      "tempo": 113.711
+    },
+    {
+      "cluster": 3,
+      "tracks": 26496,
+      "popularity": 33.093,
+      "danceability": 0.478,
+      "energy": 0.814,
+      "acousticness": 0.068,
+      "valence": 0.314,
+      "tempo": 135.471
+    },
+    {
+      "cluster": 4,
+      "tracks": 1104,
+      "popularity": 24.997,
+      "danceability": 0.573,
+      "energy": 0.675,
+      "acousticness": 0.728,
+      "valence": 0.448,
+      "tempo": 101.838
+    }
+  ],
+  "explicit_share_pct": 8.6
+}

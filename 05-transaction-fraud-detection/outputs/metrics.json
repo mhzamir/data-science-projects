@@ -1,0 +1,86 @@
+{
+  "rows": 284807,
+  "frauds": 492,
+  "fraud_rate_pct": 0.173,
+  "features": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "median_amount_legit": 22.0,
+  "median_amount_fraud": 9.25,
+  "mean_amount_legit": 88.29,
+  "mean_amount_fraud": 122.21,
+  "test_rows": 71202,
+  "test_frauds": 123,
+  "models": [
+    {
+      "model": "logistic_regression_balanced",
+      "roc_auc": 0.9727,
+      "pr_auc": 0.7036,
+      "precision_at_threshold": 0.061,
+      "recall_at_threshold": 0.886,
+      "f1_at_threshold": 0.114,
+      "confusion_matrix_tn_fp_fn_tp": [
+        69392,
+        1687,
+        14,
+        109
+      ]
+    },
+    {
+      "model": "random_forest_balanced",
+      "roc_auc": 0.9679,
+      "pr_auc": 0.843,
+      "precision_at_threshold": 0.948,
+      "recall_at_threshold": 0.748,
+      "f1_at_threshold": 0.836,
+      "confusion_matrix_tn_fp_fn_tp": [
+        71074,
+        5,
+        31,
+        92
+      ]
+    },
+    {
+      "model": "isolation_forest_unsupervised",
+      "roc_auc": 0.9482,
+      "pr_auc": 0.1247,
+      "precision_at_threshold": 0.224,
+      "recall_at_threshold": 0.26,
+      "f1_at_threshold": 0.241,
+      "confusion_matrix_tn_fp_fn_tp": [
+        70968,
+        111,
+        91,
+        32
+      ]
+    }
+  ]
+}

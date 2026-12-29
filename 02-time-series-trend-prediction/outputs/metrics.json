@@ -1,0 +1,39 @@
+{
+  "daily_rows": 9435,
+  "monthly_period": [
+    "2001-01-01",
+    "2026-10-01"
+  ],
+  "complete_months": 310,
+  "mean_monthly_rides_2019": 37978628,
+  "mean_monthly_rides_mar_dec_2020": 12550737,
+  "covid_drop_pct_vs_2019": -67.0,
+  "mean_monthly_rides_last_12m": 28925286,
+  "recovery_vs_2019_pct": 76.2,
+  "peak_calendar_month": 10,
+  "trough_calendar_month": 12,
+  "test_period": [
+    "2025-11-01",
+    "2026-10-01"
+  ],
+  "models": [
+    {
+      "model": "seasonal_naive",
+      "mae_rides": 1022196,
+      "rmse_rides": 1193848,
+      "mape_pct": 3.57
+    },
+    {
+      "model": "linear_trend_seasonality",
+      "mae_rides": 2711721,
+      "rmse_rides": 3075363,
+      "mape_pct": 9.02
+    },
+    {
+      "model": "random_forest_lags",
+      "mae_rides": 1239654,
+      "rmse_rides": 1759148,
+      "mape_pct": 4.52
+    }
+  ]
+}

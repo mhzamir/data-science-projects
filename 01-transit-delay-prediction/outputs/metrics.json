@@ -1,0 +1,36 @@
+{
+  "rows": 19794,
+  "months": 83,
+  "period": [
+    "2020-01-01",
+    "2026-11-01"
+  ],
+  "total_delays": 2965441,
+  "top_category": "Infrastructure & Equipment",
+  "top_category_delays": 866052,
+  "top_category_share_pct": 29.2,
+  "top_line": "N",
+  "top_line_delays": 244965,
+  "weather_correlations_monthly_total": {
+    "temp_mean": 0.052,
+    "precip_total": 0.126,
+    "snowfall_total": -0.036,
+    "wind_max_mean": -0.278
+  },
+  "test_period": "2025-01 onward",
+  "test_rows": 5482,
+  "baseline_mae": 138.42,
+  "random_forest_mae": 63.67,
+  "random_forest_rmse": 101.17,
+  "random_forest_r2": 0.748,
+  "top_features": {
+    "time_index": 0.147,
+    "reporting_category_External Factors": 0.098,
+    "day_type_1": 0.091,
+    "day_type_2": 0.084,
+    "reporting_category_Infrastructure & Equipment": 0.05,
+    "reporting_category_Crew Availability": 0.04,
+    "line_S Rock": 0.039,
+    "reporting_category_Planned ROW Work": 0.036
+  }
+}

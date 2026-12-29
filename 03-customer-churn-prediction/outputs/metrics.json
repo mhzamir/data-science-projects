@@ -1,0 +1,59 @@
+{
+  "rows": 7043,
+  "churn_rate_pct": 26.5,
+  "churn_rate_by_contract_pct": {
+    "Month-to-month": 42.7,
+    "One year": 11.3,
+    "Two year": 2.8
+  },
+  "churn_rate_by_internet_pct": {
+    "DSL": 19.0,
+    "Fiber optic": 41.9,
+    "No": 7.4
+  },
+  "median_tenure_months": {
+    "No": 38.0,
+    "Yes": 10.0
+  },
+  "test_rows": 1761,
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.846,
+      "pr_auc": 0.636,
+      "f1_at_0.5": 0.627,
+      "confusion_matrix_tn_fp_fn_tp": [
+        949,
+        345,
+        96,
+        371
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.841,
+      "pr_auc": 0.64,
+      "f1_at_0.5": 0.613,
+      "confusion_matrix_tn_fp_fn_tp": [
+        1060,
+        234,
+        157,
+        310
+      ]
+    }
+  },
+  "logistic_top_churn_drivers": {
+    "cat__PaymentMethod_Electronic check": 0.21,
+    "cat__StreamingTV_Yes": 0.24,
+    "cat__StreamingMovies_Yes": 0.28,
+    "num__TotalCharges": 0.5,
+    "cat__Contract_Month-to-month": 0.64,
+    "cat__InternetService_Fiber optic": 0.68
+  },
+  "logistic_top_retention_drivers": {
+    "num__tenure": -1.14,
+    "cat__Contract_Two year": -0.74,
+    "num__MonthlyCharges": -0.66,
+    "cat__InternetService_DSL": -0.6,
+    "cat__PaperlessBilling_No": -0.28,
+    "cat__OnlineBackup_No internet service": -0.27
+  }
+}

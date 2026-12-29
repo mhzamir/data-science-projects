@@ -1,0 +1,4 @@
+model,roc_auc,pr_auc,precision_at_threshold,recall_at_threshold,f1_at_threshold,confusion_matrix_tn_fp_fn_tp
+logistic_regression_balanced,0.9727,0.7036,0.061,0.886,0.114,"[69392, 1687, 14, 109]"
+random_forest_balanced,0.9679,0.843,0.948,0.748,0.836,"[71074, 5, 31, 92]"
+isolation_forest_unsupervised,0.9482,0.1247,0.224,0.26,0.241,"[70968, 111, 91, 32]"

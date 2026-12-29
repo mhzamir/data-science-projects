@@ -1,0 +1,4 @@
+model,mae_rides,rmse_rides,mape_pct
+seasonal_naive,1022196,1193848,3.57
+linear_trend_seasonality,2711721,3075363,9.02
+random_forest_lags,1239654,1759148,4.52
