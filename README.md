@@ -1,6 +1,6 @@
 # Data Science Projects
 
-Five end-to-end data science projects by **Hassan Zamir** — real public
+Six end-to-end data science projects by **Hassan Zamir** — real public
 datasets (no logins, no API keys, no fabricated data), runnable Python
 analysis, charts, and written discussion of results, limitations, and
 takeaways in each project folder.
@@ -12,6 +12,7 @@ takeaways in each project folder.
 | 3 | [Customer Churn Prediction](03-customer-churn-prediction/) | IBM Telco churn sample (GitHub), 7,043 customers | Month-to-month churn 42.7% vs two-year 2.8%; logistic regression ROC-AUC 0.846 | Classification pipelines, interpretability, class weighting |
 | 4 | [Music Pattern Analysis](04-music-pattern-analysis/) | Spotify Tracks Dataset (Kaggle via Hugging Face mirror), 89,741 unique tracks | Audio features explain ~25% of popularity (R² = 0.246); 5 sound clusters | EDA at scale, clustering, regression, dedup/data quality |
 | 5 | [Transaction Fraud Detection](05-transaction-fraud-detection/) | ULB credit-card fraud via OpenML, 284,807 transactions, 0.17% fraud | Random forest PR-AUC 0.843, 94.8% precision; anomaly detection as complement | Extreme imbalance, PR-AUC, supervised vs unsupervised |
+| 6 | [Premier League Prediction](06-premier-league-prediction/) | football-data.co.uk Premier League results + odds, 2020/21–2026/27, 2,450 matches | Logistic log loss 1.026 vs bookmaker odds 1.015 on 2025/26; draws never argmax | Leakage-free sequential features, Elo, market benchmark, calibration metrics |
 
 ## How to run
 ```bash
@@ -35,6 +36,8 @@ and PNG charts. Numbers quoted in each README come from that run's
   public Hugging Face mirror to avoid the Kaggle login; same file.
 - **Fraud:** ULB credit-card fraud via OpenML (the Kaggle original's
   public source), no login needed.
+- **Premier League:** football-data.co.uk season CSVs; inspired by
+  Mariana Antaya's Premier League prediction project, original code.
 
 All datasets are public; cite the original sources (linked in each
 project README) when reusing. Code in this repo is for learning and
