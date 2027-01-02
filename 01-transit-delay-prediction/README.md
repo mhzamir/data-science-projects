@@ -10,7 +10,7 @@ We also asked a second question. Can we predict how many trains will be delayed 
 
 ## The data
 
-The reel that gave us this idea pointed to a Kaggle data set. It was called "Public Transport Delays with Weather & Events". But that data was fake. It also needed a Kaggle login.
+A popular Kaggle data set on this topic, "Public Transport Delays with Weather & Events", is synthetic, and it needs a Kaggle login.
 
 So we used real data instead. You do not need a login for it.
 

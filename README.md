@@ -25,13 +25,13 @@ Each `analysis.py` file downloads its data from the public source. Then it runs 
 
 ## Where the data came from, and what we swapped
 
-We want to be honest about this part.
+Some projects use a different data set from the usual teaching examples. Here is why.
 
-- **Transit:** The reel that gave us this idea pointed to a Kaggle data set. That data was fake, and it needed a login. So Project 1 uses real New York subway delay counts instead. It joins them with real Open-Meteo weather data.
-- **Time series:** We used Chicago CTA rides. That is open data from Hassan's home city. We used it instead of a plain teaching data set.
+- **Transit:** The common Kaggle data set for this topic is synthetic, and it needs a login. So Project 1 uses real New York subway delay counts instead. It joins them with real Open-Meteo weather data.
+- **Time series:** We used Chicago CTA rides. That is open data from Chicago. We used it instead of a plain teaching data set.
 - **Churn:** This is IBM's public Telco sample data.
 - **Music:** This is the Kaggle Spotify Tracks Dataset. We downloaded it from a public Hugging Face copy. That way we did not need a Kaggle login. It is the same file.
 - **Fraud:** This is the ULB credit card fraud data, through OpenML. OpenML is the public source of the Kaggle original. No login is needed.
 - **Premier League:** These are season CSV files from football-data.co.uk. Mariana Antaya's Premier League prediction project gave us the idea. The code here is our own.
 
-All of the data is public. If you reuse it, please credit the people who made it. The links are in each project README. The code here is for learning. It is also there to show what Hassan can do.
+All of the data is public. If you reuse it, please credit the people who made it. The links are in each project README. The code here is for learning.
